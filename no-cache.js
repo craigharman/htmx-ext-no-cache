@@ -2,9 +2,8 @@
 	htmx.defineExtension("no-cache", {
 		onEvent: function (name, evt) {
 			if (name === "htmx:configRequest") {
-				var url = new URL(evt.detail.path, window.location.origin)
-				url.searchParams.append("_", new Date().getTime())
-				evt.detail.path = url.toString();
+				evt.detail.parameters = evt.detail.parameters || {};
+            	evt.detail.parameters['_'] = Date.now();
 				
 				evt.detail.headers["hx-no-cache"] = true
 			}
